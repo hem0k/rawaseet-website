@@ -129,7 +129,7 @@ p{margin:0}
 <div class="f"><label for="gBranch">الفرع</label><input id="gBranch" dir="ltr" value="main" autocomplete="off"></div>
 <div class="f"><label for="gToken">مفتاح الوصول (Fine-grained token)</label><input id="gToken" type="password" dir="ltr" autocomplete="off"><small>من GitHub: Settings ← Developer settings ← Fine-grained tokens، وامنحه صلاحية Contents: Read and write لمستودع الموقع فقط.</small></div>
 </div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn b-navy" type="button" id="gSave">حفظ الربط</button><button class="btn b-line" type="button" id="gForget">إلغاء الربط من هذا الجهاز</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn b-navy" type="button" id="gSave">حفظ واختبار الربط</button><button class="btn b-line" type="button" id="gTest">اختبار الربط</button><button class="btn b-line" type="button" id="gForget">إلغاء الربط من هذا الجهاز</button></div>
 <p class="err" id="gErr" hidden></p>
 </section>
 <div id="editor"></div>
@@ -242,7 +242,7 @@ const listBlock = (b) => {
 const renderSection = () => {
   const s = S.find(x => x.id === current), ed = $('#editor');
   ed.textContent = '';
-  ed.append(el('div', { class: 'sec-h' }, el('h2', { text: s.t })), s.d ? el('p', { class: 'sec-d', text: s.d }) : null);
+  ed.append(el('div', { class: 'sec-h' }, el('h2', { text: s.t }))); if (s.d) ed.append(el('p', { class: 'sec-d', text: s.d }));
   s.b.forEach(b => {
     if (b.f && !b.list) ed.append(el('div', { class: 'card' }, el('div', { class: 'fields' }, b.f.map(def => field(C, def)))));
     else if (b.list) ed.append(listBlock(b));
@@ -299,15 +299,32 @@ const ghPanel = $('#ghPanel');
 const fillGh = () => { const g = gh.get(); $('#gOwner').value = g.owner.startsWith('__') ? '' : g.owner; $('#gRepo').value = g.repo.startsWith('__') ? '' : g.repo; $('#gBranch').value = g.branch || 'main'; $('#gToken').value = g.token || ''; };
 const openGh = () => { fillGh(); ghPanel.hidden = false; ghPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#gOwner').value ? $('#gToken').focus() : $('#gOwner').focus(); };
 $('#ghBtn').addEventListener('click', openGh);
-$('#gSave').addEventListener('click', () => { const v = { owner: $('#gOwner').value.trim(), repo: $('#gRepo').value.trim(), branch: $('#gBranch').value.trim() || 'main', path: 'content.json', token: $('#gToken').value.trim() }; if (!v.owner || !v.repo || !v.token) { $('#gErr').textContent = 'عبّئ اسم الحساب والمستودع والمفتاح.'; $('#gErr').hidden = false; return; } $('#gErr').hidden = true; gh.set(v); ghPanel.hidden = true; toast('تم حفظ الربط. تقدر تنشر الحين.'); });
+$('#gSave').addEventListener('click', () => { const v = { owner: $('#gOwner').value.trim(), repo: $('#gRepo').value.trim(), branch: $('#gBranch').value.trim() || 'main', path: 'content.json', token: cleanTok($('#gToken').value) };
+  if (v.token && !/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v.token)) { $('#gErr').textContent = 'شكل المفتاح غير صحيح. لازم يبدأ بـ github_pat_ ويكون منسوخ كامل بدون مسافات.'; $('#gErr').hidden = false; return; } if (!v.owner || !v.repo || !v.token) { $('#gErr').textContent = 'عبّئ اسم الحساب والمستودع والمفتاح.'; $('#gErr').hidden = false; return; } $('#gErr').hidden = true; gh.set(v); testGh(true); });
+const testGh = async (fromSave) => {
+  const g = gh.get(); const out = $('#gErr');
+  out.hidden = false; out.style.color = 'var(--ink2)'; out.textContent = 'جارٍ اختبار الربط…';
+  try {
+    const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}`, { headers: { Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+    if (r.status === 401) throw new Error('المفتاح غير صالح (401). غالبًا ما انتسخ كامل، أو انحذف أو انتهى. أنشئ مفتاحًا جديدًا والصقه مرة ثانية.');
+    if (r.status === 404 || r.status === 403) throw new Error(`المفتاح ما يقدر يوصل المستودع ${g.owner}/${g.repo} (${r.status}). تأكد إنك اخترت المستودع عند إنشاء المفتاح.`);
+    if (!r.ok) throw new Error('GitHub رجّع خطأ ' + r.status);
+    const j = await r.json();
+    if (j.permissions && j.permissions.push === false) throw new Error('المفتاح للقراءة فقط. عدّل صلاحية Contents إلى Read and write.');
+    out.style.color = '#0A7A45'; out.textContent = 'الربط شغال ✓ تقدر تنشر الحين.';
+    if (fromSave) { toast('تم حفظ الربط والتأكد منه.'); setTimeout(() => { ghPanel.hidden = true; }, 1500); }
+  } catch (e) { out.style.color = 'var(--red)'; out.textContent = e.message.includes('Failed to fetch') ? 'ما قدرنا نوصل GitHub من هذي الصفحة. جرّب من rawaseet.com/admin.html.' : e.message; }
+};
+$('#gTest') && $('#gTest').addEventListener('click', () => testGh(false));
 $('#gForget').addEventListener('click', () => { gh.del(); fillGh(); toast('تم إلغاء الربط من هذا الجهاز.'); });
+const cleanTok = (t) => String(t || '').replace(/^\s*(bearer|token)\s+/i, '').replace(/\s+/g, '');
 const b64 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
 $('#pubBtn').addEventListener('click', async () => {
   const g = gh.get();
   if (!g.token || g.owner.startsWith('__') || g.repo.startsWith('__')) { openGh(); toast('اربط اللوحة مع GitHub أول مرة.'); return; }
   const btn = $('#pubBtn'); btn.disabled = true; setState('جارٍ النشر…', true);
   const api = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${g.path}`;
-  const H = { Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const H = { Authorization: 'Bearer ' + cleanTok(g.token), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
   try {
     const cur = await fetch(`${api}?ref=${encodeURIComponent(g.branch)}`, { headers: H, cache: 'no-store' });
     if (cur.status === 401 || cur.status === 403) throw new Error('auth');
@@ -320,7 +337,7 @@ $('#pubBtn').addEventListener('click', async () => {
     toast('تم النشر! موقعك يتحدث خلال دقيقة تقريبًا.');
   } catch (e) {
     setState('لم يتم النشر', true);
-    const m = e.message === 'auth' ? 'المفتاح غير صالح أو ما عنده صلاحية على المستودع. حدّثه من إعدادات النشر.' : e.message === 'conflict' ? 'تغيّر الملف من مكان ثاني. حدّث الصفحة وأعد المحاولة.' : e.message.startsWith('http') ? 'GitHub رفض الطلب. تأكد من اسم الحساب والمستودع والفرع.' : 'ما قدرنا نوصل GitHub. النشر يشتغل من لوحة التحكم على دومينك، مو من داخل Claude.';
+    const m = e.message === 'auth' ? 'المفتاح غير صالح أو ما عنده صلاحية على المستودع. افتح «المزيد» ← «إعدادات النشر» واضغط «اختبار الربط» لمعرفة السبب.' : e.message === 'conflict' ? 'تغيّر الملف من مكان ثاني. حدّث الصفحة وأعد المحاولة.' : e.message.startsWith('http') ? 'GitHub رفض الطلب. تأكد من اسم الحساب والمستودع والفرع.' : 'ما قدرنا نوصل GitHub. النشر يشتغل من لوحة التحكم على دومينك، مو من داخل Claude.';
     toast(m);
   } finally { btn.disabled = false; }
 });
