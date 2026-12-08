@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم رواصيت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: أداة عمل هادئة وواضحة. IDEA: غرفة تحكم رواصيت، كل قسم في الموقع له بطاقة تعديل.
+   PICTURE: المعاينة الحية للموقع بجانب النماذج. COLOUR/TYPE: كحلي وليموني وعاجي، خط Alexandria.
+   LAYOUT: شريط علوي للحفظ، قائمة أقسام جانبية، محرر في الوسط، معاينة على الشاشات الواسعة. */
+:root{color-scheme:light;--navy:#101C30;--navy2:#18263D;--navy3:#22314A;--lime:#D5F45B;--lime2:#EEF8C9;--ivory:#F5F3EC;--gray:#617080;--ink2:#3E4A5C;--line:#E3E0D6;--red:#B42318}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ivory);color:var(--navy);font:400 16px/1.65 'Alexandria',Tahoma,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gray);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;line-height:1.3}
+p{margin:0}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.top img{height:36px;display:block}
+.top h1{font-size:17px;font-weight:700;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.top h1 small{font-weight:500;color:#B8C1CD;font-size:13px}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--navy3);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.state i{width:8px;height:8px;border-radius:50%;background:#3FD98A}
+.state.dirty i{background:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;font-weight:700;white-space:nowrap;text-decoration:none}
+.b-lime{background:var(--lime);color:var(--navy)}.b-ghost{background:transparent;color:#fff;border:1.5px solid #3A4A66}.b-navy{background:var(--navy);color:var(--lime)}.b-line{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+.b-sm{min-height:36px;padding:0 12px;font-size:14px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100% - 64px)}
+.app.pv{grid-template-columns:230px minmax(0,1fr) minmax(0,46%)}
+.side{background:#fff;border-left:1px solid var(--line);padding:16px 10px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+.side button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;background:none;border:0;border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:15px;min-height:44px}
+.side button:hover{background:var(--ivory)}
+.side button[aria-current="true"]{background:var(--navy);color:#fff}
+.side button span{font-size:12px;background:var(--lime2);color:var(--navy);border-radius:999px;padding:0 8px;font-weight:700}
+.main{padding:22px clamp(14px,3vw,36px) 120px;max-width:920px;width:100%}
+.help{background:var(--navy);color:#fff;border-radius:20px;padding:18px 20px;margin-bottom:22px;display:grid;gap:10px}
+.help ol{margin:0;padding:0 20px 0 0;display:grid;gap:4px;color:#D8DDE4;font-size:15px}
+.help b{color:var(--lime)}
+.help .x{justify-self:start}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-h h2{font-size:clamp(22px,2.4vw,28px)}
+.sec-d{color:var(--ink2);font-size:15px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.fields{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:6px}.f.full{grid-column:1/-1}
+.f label{font-weight:700;font-size:14px}
+.f small{color:var(--gray);font-size:12.5px}
+.f input,.f select,.f textarea{width:100%;border:1.5px solid #CFCBBE;border-radius:12px;padding:10px 12px;min-height:46px;background:var(--ivory);font-size:16px}
+.f textarea{min-height:92px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--navy);background:#fff;outline:none}
+.f.chk{grid-column:1/-1;display:flex;gap:10px;align-items:center}.f.chk input{width:22px;height:22px;min-height:0;accent-color:var(--navy)}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.item[open]{border-color:var(--navy)}
+.item summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 10px;cursor:pointer;min-height:54px}
+.item summary::-webkit-details-marker{display:none}
+.item summary .no{width:30px;height:30px;border-radius:9px;background:var(--lime2);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.item summary .tt{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item summary .tt.empty{color:var(--gray);font-weight:500}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.ib:hover{background:var(--ivory)}.ib.del:hover{background:#FDECEA;border-color:#F4B4AD}
+.ib:disabled{opacity:.3;cursor:default}
+.item .body{padding:4px 14px 16px;border-top:1px dashed var(--line)}
+.item .body .fields{margin-top:12px}
+.add{width:100%;min-height:50px;border:1.5px dashed #BDB8A9;background:transparent;border-radius:16px;cursor:pointer;font-weight:700;color:var(--ink2)}
+.add:hover{background:#fff;border-color:var(--navy);color:var(--navy)}
+.pv-pane{position:sticky;top:64px;height:calc(100vh - 64px);border-right:1px solid var(--line);background:#DAD6C8;display:none;flex-direction:column}
+.app.pv .pv-pane{display:flex}
+.pv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.pv-pane iframe{flex:1;width:100%;border:0;background:#fff}
+.pv-msg{padding:24px;color:var(--ink2);font-size:15px;display:none}
+@media(max-width:1100px){.app.pv{grid-template-columns:minmax(0,1fr)}.app.pv .pv-pane{position:fixed;inset:var(--topH,64px) 0 0 0;z-index:30;height:auto}}
+@media(max-width:860px){
+ .app,.app.pv{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:var(--topH,108px);z-index:10;height:auto;display:flex;gap:6px;overflow-x:auto;padding:10px;border-left:0;border-bottom:1px solid var(--line)}
+ .side button{width:auto;flex:none;white-space:nowrap}
+ .top .label{display:none}
+}
+.bar-alert{display:none;background:var(--lime);color:var(--navy);padding:10px 16px;font-weight:600;align-items:center;gap:10px;flex-wrap:wrap}
+.bar-alert.show{display:flex}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(140%);background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;z-index:50;transition:transform .3s;box-shadow:0 18px 40px -16px rgba(16,28,48,.6);max-width:calc(100vw - 24px)}
+.toast.show{transform:translateX(-50%)}
+.toast button{background:var(--lime);color:var(--navy);border:0;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;min-height:36px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.err{color:var(--red);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+<img src="assets/logo-light.png" alt="رواصيت">
+<h1>لوحة التحكم <small class="label">محتوى الموقع</small></h1>
+<span class="state" id="state" role="status"><i></i><span id="stateT">جاهز</span></span>
+<button class="btn b-ghost b-sm" type="button" id="pvBtn" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="label">معاينة</span></button>
+<button class="btn b-ghost b-sm" type="button" id="moreBtn" aria-expanded="false" aria-controls="more">المزيد</button>
+<button class="btn b-lime" type="button" id="pubBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></svg>نشر على الموقع</button>
+</header>
+<div class="bar-alert" id="more" role="region" aria-label="أدوات إضافية">
+<button class="btn b-navy b-sm" type="button" id="ghBtn">إعدادات النشر (GitHub)</button><button class="btn b-navy b-sm" type="button" id="saveBtn">تنزيل ملف المحتوى</button><button class="btn b-navy b-sm" type="button" id="copyBtn">نسخ المحتوى</button>
+<label class="btn b-navy b-sm" for="importIn" style="cursor:pointer">استيراد ملف content.json</label><input class="sr" type="file" id="importIn" accept=".json,application/json">
+<button class="btn b-line b-sm" type="button" id="resetBtn">استرجاع آخر نسخة منشورة</button>
+</div>
+<div class="bar-alert" id="draftBar" role="alert"><span>عندك تعديلات محفوظة من جلسة سابقة لم تُنشر بعد.</span><button class="btn b-navy b-sm" type="button" id="draftYes">استرجاعها</button><button class="btn b-line b-sm" type="button" id="draftNo">تجاهلها</button></div>
+
+<div class="app" id="app">
+<nav class="side" id="side" aria-label="أقسام المحتوى"></nav>
+<main class="main" id="main">
+<section class="help" id="help" aria-label="طريقة النشر">
+<p><b>كيف تنشر تعديلاتك؟</b></p>
+<ol>
+<li>عدّل المحتوى من الأقسام، وشاهد النتيجة في «معاينة».</li>
+<li>اضغط <b>نشر على الموقع</b>، ويتحدث موقعك تلقائيًا خلال دقيقة تقريبًا.</li>
+<li>أول مرة فقط: اربط اللوحة بحساب GitHub من «المزيد» ثم «إعدادات النشر».</li>
+</ol>
+<p style="color:#B8C1CD;font-size:13px">تعديلاتك تُحفظ تلقائيًا في هذا المتصفح كمسودة، ولا تظهر للزوار إلا بعد «نشر على الموقع».</p>
+<button class="btn b-ghost b-sm x" type="button" id="helpX">فهمت، إخفاء</button>
+</section>
+<section class="card" id="ghPanel" hidden aria-label="إعدادات النشر">
+<h3>ربط النشر مع GitHub</h3>
+<p class="sec-d" style="margin-bottom:12px">تُحفظ هذه البيانات في هذا المتصفح فقط. استخدم مفتاحًا مخصصًا لمستودع الموقع وحده، ولا تربط اللوحة على جهاز مشترك.</p>
+<div class="fields">
+<div class="f"><label for="gOwner">اسم حساب GitHub</label><input id="gOwner" dir="ltr" autocomplete="off"></div>
+<div class="f"><label for="gRepo">اسم المستودع</label><input id="gRepo" dir="ltr" autocomplete="off"></div>
+<div class="f"><label for="gBranch">الفرع</label><input id="gBranch" dir="ltr" value="main" autocomplete="off"></div>
+<div class="f"><label for="gToken">مفتاح الوصول (Fine-grained token)</label><input id="gToken" type="password" dir="ltr" autocomplete="off"><small>من GitHub: Settings ← Developer settings ← Fine-grained tokens، وامنحه صلاحية Contents: Read and write لمستودع الموقع فقط.</small></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn b-navy" type="button" id="gSave">حفظ الربط</button><button class="btn b-line" type="button" id="gForget">إلغاء الربط من هذا الجهاز</button></div>
+<p class="err" id="gErr" hidden></p>
+</section>
+<div id="editor"></div>
+</main>
+<aside class="pv-pane" id="pvPane" aria-label="معاينة الموقع">
+<div class="pv-bar"><span>معاينة حيّة</span><span style="display:flex;gap:6px"><button class="btn b-line b-sm" type="button" id="pvTop">إلى أعلى الصفحة</button><button class="btn b-line b-sm" type="button" id="pvClose" aria-label="إغلاق المعاينة">إغلاق</button></span></div>
+<iframe id="pvFrame" title="معاينة الموقع" loading="lazy"></iframe>
+<p class="pv-msg" id="pvMsg">ما قدرنا نعرض المعاينة هنا. افتح الموقع في تبويب ثاني بعد رفع الملف.</p>
+</aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastT"></span><button type="button" id="toastBtn" hidden>تراجع</button></div>
+
+<script type="application/json" id="defaultContent">{"settings": {"showSampleNotes": true}, "contact": {"whatsapp": "966556883037", "phone": "0556883037", "email": "rawaseet@gmail.com", "website": "rawaseet.com", "city": "الرياض، المملكة العربية السعودية"}, "social": {"instagram": "", "tiktok": "", "snapchat": "", "x": "", "linkedin": ""}, "hero": {"pill": "نصنع لك رواجًا وصيتًا", "words": ["عملاء", "طلبات", "سفراء"], "lead": "ندير محتواك وإعلاناتك وفعالياتك ومجتمعك الرقمي بخطة واحدة واضحة، هدفها أن يعرفك جمهورك أكثر، ويشتري منك فعلًا."}, "stats": [{"prefix": "+", "value": 120, "suffix": "", "label": "حسابًا تمت إدارته"}, {"prefix": "+", "value": 25, "suffix": " مليون", "label": "وصول لعملائنا"}, {"prefix": "+", "value": 180, "suffix": "٪", "label": "متوسط نمو التفاعل"}, {"prefix": "", "value": 85, "suffix": "", "label": "عميلًا سعيدًا"}], "finStats": [{"value": "+١٢٠", "label": "حسابًا أدرناه"}, {"value": "+٢٥ مليون", "label": "وصول"}, {"value": "+٤٠", "label": "فعالية"}], "clients": ["جمعية الرياض للتنمية والدراسات والخدمات الاستشارية", "أكاديمية أفق رواد العلم", "أكاديمية السهم الأخضر", "جيت وينجز"], "services": [{"title": "إدارة الحسابات وخطة المحتوى", "desc": "نخطط كل شهر مقدمًا: محاور، توقيتات، ومناسبات، ثم ننفذ وننشر نيابة عنك.", "result": "النتيجة: حضور منتظم لا يتوقف."}, {"title": "تصميم المنشورات والريلز والقصص", "desc": "تصاميم ومقاطع قصيرة تُبنى لأول ٣ ثوانٍ، لأن هناك يقرر المتابع أن يكمل.", "result": "النتيجة: مشاهدات أطول ومشاركات أكثر."}, {"title": "كتابة المحتوى والكابشن", "desc": "نصوص بلهجة علامتك، تبيع دون أن تبدو إعلانًا، وتدفع لخطوة واضحة.", "result": "النتيجة: صوت ثابت يميزك."}, {"title": "الإعلانات المدفوعة", "desc": "حملات على Meta وTikTok وSnapchat باستهداف دقيق واختبار مستمر.", "result": "النتيجة: تكلفة أقل لكل عميل."}, {"title": "التسويق عبر المؤثرين", "desc": "نختار المؤثر المناسب لجمهورك لا الأكثر متابعين، وندير الحملة كاملة.", "result": "النتيجة: ثقة تتحول إلى مبيعات."}, {"title": "إدارة الرسائل والتعليقات", "desc": "ردود سريعة ولبقة على كل استفسار، ومجتمع يتحدث عنك بإيجابية.", "result": "النتيجة: استفسارات لا تضيع."}, {"title": "تحليل الأداء والتقارير", "desc": "تقرير شهري بلغة واضحة: ماذا نجح، وماذا سنغير الشهر القادم.", "result": "النتيجة: قرارات مبنية على أرقام."}, {"title": "تصميم الهوية البصرية", "desc": "شعار وألوان وخطوط وقوالب تجعل كل منشور يُعرف أنه لك.", "result": "النتيجة: علامة تُتذكر."}, {"title": "تطوير المواقع والتطبيقات", "desc": "مواقع ومتاجر وتطبيقات سريعة، مبنية لتحوّل زوار الحملات إلى طلبات.", "result": "النتيجة: وجهة لكل نقرة إعلانية."}, {"title": "إدارة المواقع", "desc": "تحديث المحتوى والمنتجات، المتابعة الفنية، وتحسين السرعة باستمرار.", "result": "النتيجة: موقع لا يخسرك عميلًا."}], "events": {"upcoming": {"name": "ملتقى العمل التطوعي · الرياض", "date": "2026-12-20T19:00", "registered": "٣٢٠"}, "stats": [{"value": "+٤٠", "label": "فعالية نُفّذت"}, {"value": "+١٥ ألف", "label": "زائر استقبلناهم"}, {"value": "٢.٤ مليون", "label": "مشاهدة للتغطيات"}]}, "cases": [{"cat": "np", "platform": "", "brand": "جمعية الرياض للتنمية والدراسات والخدمات الاستشارية", "handle": "", "post": "جمعية الرياض", "likes": "", "comments": "", "short": "", "metric": "", "desc": "", "theme": "navy"}, {"cat": "edu", "platform": "", "brand": "أكاديمية أفق رواد العلم", "handle": "", "post": "أفق رواد العلم", "likes": "", "comments": "", "short": "", "metric": "", "desc": "", "theme": "lime"}, {"cat": "edu", "platform": "", "brand": "أكاديمية السهم الأخضر", "handle": "", "post": "السهم الأخضر", "likes": "", "comments": "", "short": "", "metric": "", "desc": "", "theme": "mint"}, {"cat": "biz", "platform": "", "brand": "جيت وينجز", "handle": "", "post": "جيت وينجز", "likes": "", "comments": "", "short": "", "metric": "", "desc": "", "theme": "night"}], "testimonials": [], "plans": [{"name": "باقة الانطلاقة", "desc": "لمن يبدأ حضوره أو يعيد ترتيبه.", "features": ["إدارة منصتين", "خطة محتوى شهرية", "١٢ تصميمًا و٤ ريلز شهريًا", "تقرير أداء شهري"], "featured": false, "badge": ""}, {"name": "باقة النمو", "desc": "لمن يريد مبيعات وتوسعًا ملموسًا.", "features": ["إدارة حتى ٤ منصات", "٢٠ تصميمًا و٨ ريلز وقصص يومية", "إدارة الإعلانات المدفوعة", "إدارة الرسائل والتعليقات", "تقرير شهري واجتماع مراجعة"], "featured": true, "badge": "الأكثر طلبًا"}, {"name": "باقة الشراكة الكاملة", "desc": "فريق تسويق متكامل بتكلفة أقل من توظيفه.", "features": ["كل المنصات وكل الخدمات", "حملات مؤثرين وفعاليات", "الهوية البصرية وإدارة الموقع", "مدير حساب مخصص ولوحة أداء"], "featured": false, "badge": ""}], "faq": [{"q": "متى تبدأ النتائج بالظهور؟", "a": "يتحسن التفاعل عادة خلال الشهر الأول، ويظهر النمو المستقر في المتابعين والمبيعات خلال ٣ أشهر، وأسرع مع الإعلانات المدفوعة."}, {"q": "ما المنصات التي تديرونها؟", "a": "Instagram وTikTok وSnapchat وX وFacebook، ونرشح لك المنصات الأنسب لجمهورك بدل التواجد في كل مكان دون هدف."}, {"q": "كيف أعتمد المحتوى قبل نشره؟", "a": "نرسل لك تقويم الشهر مسبقًا مع التصاميم والنصوص، تعتمد أو تطلب تعديلًا، ولا يُنشر شيء دون موافقتك."}, {"q": "هل ميزانية الإعلانات ضمن الباقة؟", "a": "رسوم الإدارة منفصلة عن ميزانية الإعلان التي تُدفع للمنصة مباشرة من حسابك، فتبقى مطلعًا على كل ريال. ونقترح لك ميزانية بداية حسب هدفك."}, {"q": "هل تنظمون الفعاليات خارج الرياض؟", "a": "نعم، ننظم الفعاليات في مختلف مدن المملكة، ونحدد التكلفة والتجهيزات حسب الموقع وحجم الحضور."}, {"q": "هل يوجد عقد طويل الأمد؟", "a": "الاشتراك شهري، مع حد أدنى ٣ أشهر في البداية حتى نقيس النتائج بعدل، وبعدها تقدر توقف أو تغير الباقة بإشعار قبل ١٤ يومًا."}], "blog": [{"tag": "ريلز وتيك توك · ٤ دقائق", "title": "كيف تكتب أول ٣ ثوانٍ تجعل المشاهد يكمل الفيديو", "url": ""}, {"tag": "إعلانات · ٦ دقائق", "title": "Meta أم Snapchat؟ كيف تختار منصة إعلانك الأولى في السعودية", "url": ""}, {"tag": "فعاليات · ٥ دقائق", "title": "فعاليتك القادمة: خطة تسويق ١٤ يومًا قبل الموعد", "url": ""}]}</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const DRAFT_KEY = 'rawaseet-admin-draft';
+const DEF = JSON.parse($('#defaultContent').textContent);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const merge = (base, x) => { if (Array.isArray(base)) return Array.isArray(x) ? x : base; if (base && typeof base === 'object') { const o = { ...base }; if (x && typeof x === 'object' && !Array.isArray(x)) for (const k in x) o[k] = k in base ? merge(base[k], x[k]) : x[k]; return o; } return x === undefined || x === null ? base : x; };
+let published = clone(DEF), C = clone(DEF), dirty = false, current = 'contact';
+const store = { get() { try { return localStorage.getItem(DRAFT_KEY); } catch (e) { return null; } }, set(v) { try { localStorage.setItem(DRAFT_KEY, v); } catch (e) {} }, del() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} } };
+const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split('.'); let a = o; ks.slice(0, -1).forEach(k => { if (a[k] == null) a[k] = /^\d+$/.test(k) ? [] : {}; a = a[k]; }); a[ks[ks.length - 1]] = v; };
+
+const CATS = [['np', 'جمعيات وقطاع غير ربحي'], ['edu', 'تعليم وتدريب'], ['biz', 'شركات وخدمات'], ['gov', 'جهات حكومية'], ['health', 'صحة'], ['food', 'مطاعم وكافيهات'], ['retail', 'تجارة وتجزئة'], ['re', 'عقار'], ['ev', 'فعاليات']];
+const THEMES = [['lime', 'ليموني'], ['mint', 'ليموني فاتح'], ['navy', 'كحلي'], ['night', 'كحلي فاتح'], ['gray', 'رمادي'], ['mist', 'رمادي فاتح'], ['sand', 'رملي']];
+const PLATS = [['', 'بدون'], ...['Instagram', 'TikTok', 'Snapchat', 'X', 'Facebook', 'YouTube', 'LinkedIn'].map(x => [x, x])];
+/* [المفتاح، العنوان، النوع، ملاحظة، خيارات] */
+const S = [
+ { id: 'contact', t: 'بيانات التواصل', d: 'تظهر في التذييل، وتستخدم لأزرار واتساب ونموذج الحجز والمساعد.', b: [{ f: [
+  ['contact.whatsapp', 'رقم واتساب', 'tel', 'بالصيغة الدولية بدون + ولا مسافات، مثال: 966556883037'],
+  ['contact.phone', 'رقم الجوال المعروض', 'tel', 'مثال: 0556883037'], ['contact.email', 'البريد الإلكتروني', 'email'],
+  ['contact.website', 'عنوان الموقع', 'text', 'مثال: rawaseet.com'], ['contact.city', 'العنوان', 'text']] }] },
+ { id: 'social', t: 'روابط المنصات', d: 'ضع الرابط كاملًا ويبدأ بـ https://. إذا تركتها كلها فارغة تظهر أسماء المنصات بدون روابط.', b: [{ f: [
+  ['social.instagram', 'Instagram', 'url', 'https://instagram.com/…'], ['social.tiktok', 'TikTok', 'url'], ['social.snapchat', 'Snapchat', 'url'], ['social.x', 'X', 'url'], ['social.linkedin', 'LinkedIn', 'url']] }] },
+ { id: 'hero', t: 'القسم الافتتاحي', d: 'أول ما يشوفه الزائر.', b: [{ f: [
+  ['hero.pill', 'الشارة فوق العنوان', 'text'], ['hero.words.0', 'الكلمة المتبدلة ١', 'text', 'نحوّل متابعيك إلى …'], ['hero.words.1', 'الكلمة المتبدلة ٢', 'text'], ['hero.words.2', 'الكلمة المتبدلة ٣', 'text'], ['hero.lead', 'الوصف تحت العنوان', 'textarea']] },
+  { list: 'finStats', t: 'أرقام لوحة «النتيجة» في آخر القصة', one: 'رقم', max: 3, title: x => `${x.value || ''} ${x.label || ''}`, f: [['value', 'الرقم', 'text', 'مثل: +١٢٠'], ['label', 'الوصف', 'text']] }] },
+ { id: 'stats', t: 'شريط الأرقام', d: 'الأرقام الليمونية اللي تعدّ تلقائيًا تحت القسم الافتتاحي.', b: [{ list: 'stats', one: 'رقم', max: 4, title: x => `${x.prefix || ''}${x.value ?? ''}${x.suffix || ''} · ${x.label || ''}`, f: [['prefix', 'قبل الرقم', 'text', 'مثل: +'], ['value', 'الرقم', 'number', 'أرقام فقط، تظهر عربية تلقائيًا'], ['suffix', 'بعد الرقم', 'text', 'مثل: ٪ أو  مليون'], ['label', 'الوصف', 'text']] }] },
+ { id: 'clients', t: 'أسماء العملاء', d: 'الشريط المتحرك تحت الأرقام.', b: [{ lines: 'clients', t: 'اسم في كل سطر' }] },
+ { id: 'services', t: 'الخدمات', d: 'تظهر بالترتيب في شريط الخدمات المتحرك. بطاقة «إدارة الفعاليات» وبطاقة «احجز استشارة» تُضافان تلقائيًا في النهاية.', b: [{ list: 'services', one: 'خدمة', title: x => x.title, f: [['title', 'اسم الخدمة', 'text'], ['result', 'النتيجة المتوقعة', 'text', 'مثل: النتيجة: تكلفة أقل لكل عميل.'], ['desc', 'الوصف', 'textarea']] }] },
+ { id: 'events', t: 'الفعاليات', d: 'بطاقة الفعالية القادمة مع العد التنازلي، وأرقام قسم الفعاليات.', b: [{ f: [['events.upcoming.name', 'اسم الفعالية القادمة', 'text'], ['events.upcoming.date', 'موعدها', 'datetime-local', 'العد التنازلي يحسب من هذا الموعد'], ['events.upcoming.registered', 'عدد المسجلين', 'text']] },
+  { list: 'events.stats', t: 'أرقام الفعاليات', one: 'رقم', max: 3, title: x => `${x.value || ''} ${x.label || ''}`, f: [['value', 'الرقم', 'text'], ['label', 'الوصف', 'text']] }] },
+ { id: 'cases', t: 'الأعمال', d: 'بطاقات «لقطات من نتائج عملائنا». الحقول الفارغة ما تظهر في الموقع، والفلتر يتكوّن تلقائيًا من التصنيفات المستخدمة.', b: [{ list: 'cases', one: 'عمل', title: x => [x.brand, x.metric].filter(Boolean).join(' · '), f: [
+  ['brand', 'اسم العميل أو المشروع', 'text'], ['cat', 'التصنيف', 'select', '', CATS], ['metric', 'النتيجة الرئيسية', 'text', 'مثل: +٦٠٪ طلبات'], ['platform', 'المنصة', 'select', '', PLATS],
+  ['desc', 'وصف قصير للنتيجة', 'textarea'], ['short', 'الرقم داخل بطاقة النتيجة', 'text', 'مختصر، مثل: +٦٠٪'], ['handle', 'اسم الحساب', 'text', 'مثل: @sukkar.cafe'], ['post', 'نص المنشور في الصورة', 'text'],
+  ['likes', 'الإعجابات', 'text'], ['comments', 'التعليقات', 'text'], ['theme', 'لون البطاقة', 'select', '', THEMES]] }] },
+ { id: 'testimonials', t: 'آراء العملاء', d: 'استخدم آراء حقيقية بموافقة أصحابها. إذا كانت القائمة فاضية، يختفي القسم من الموقع.', b: [{ list: 'testimonials', one: 'رأي', title: x => x.name, f: [['name', 'الاسم', 'text'], ['role', 'المسمى والشركة', 'text', 'مثل: المالك، مطعم برجر الحارة'], ['quote', 'الرأي', 'textarea'], ['stars', 'التقييم', 'select', '', [[5, '٥ نجوم'], [4, '٤ نجوم'], [3, '٣ نجوم']]]] }] },
+ { id: 'plans', t: 'الباقات', d: 'كل باقة تنتهي بزر «اطلب عرضًا مخصصًا».', b: [{ list: 'plans', one: 'باقة', title: x => x.name, f: [['name', 'اسم الباقة', 'text'], ['badge', 'الشارة', 'text', 'مثل: الأكثر طلبًا، أو اتركها فارغة'], ['desc', 'لمن هذه الباقة', 'text'], ['features', 'المميزات', 'lines', 'ميزة في كل سطر'], ['featured', 'باقة مميزة (خلفية كحلية)', 'checkbox']] }] },
+ { id: 'faq', t: 'الأسئلة الشائعة', d: 'المساعد في الموقع يجاوب من قائمة مختلفة؛ هذا القسم للصفحة.', b: [{ list: 'faq', one: 'سؤال', title: x => x.q, f: [['q', 'السؤال', 'text'], ['a', 'الإجابة', 'textarea']] }] },
+ { id: 'blog', t: 'المدونة', d: 'أضف رابط المقال إذا كان منشورًا، وإلا يبقى المقال بدون رابط.', b: [{ list: 'blog', one: 'مقال', title: x => x.title, f: [['title', 'العنوان', 'text'], ['tag', 'التصنيف ومدة القراءة', 'text', 'مثل: إعلانات · ٦ دقائق'], ['url', 'رابط المقال', 'url']] }] },
+ { id: 'settings', t: 'إعدادات', d: '', b: [{ f: [['settings.showSampleNotes', 'إظهار ملاحظة «بيانات تجريبية» تحت الأقسام', 'checkbox', 'أطفئها بعد ما تستبدل البيانات الوهمية ببيانات حقيقية.']] }] }
+];
+
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else if (k === 'text') e.textContent = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? '' : attrs[k]); } kids.flat().forEach(k => k != null && e.append(k)); return e; };
+let uid = 0;
+const field = (obj, def, onAfter) => {
+  const [key, label, type, hint, opts] = def, id = 'f' + (++uid), v = getP(obj, key);
+  const set = (val) => { setP(obj, key, val); changed(); onAfter && onAfter(); };
+  let input;
+  if (type === 'checkbox') {
+    input = el('input', { type: 'checkbox', id, onchange: e => set(e.target.checked) }); input.checked = !!v;
+    return el('div', { class: 'f chk' }, input, el('label', { for: id, text: label }), hint ? el('small', { text: hint }) : null);
+  }
+  if (type === 'textarea' || type === 'lines') {
+    input = el('textarea', { id, oninput: e => set(type === 'lines' ? e.target.value.split('\n').map(s => s.trim()).filter(Boolean) : e.target.value) });
+    input.value = type === 'lines' ? (Array.isArray(v) ? v.join('\n') : '') : (v ?? '');
+    if (type === 'lines') input.rows = Math.max(4, (Array.isArray(v) ? v.length : 0) + 1);
+  } else if (type === 'select') {
+    input = el('select', { id, onchange: e => set(typeof opts[0][0] === 'number' ? +e.target.value : e.target.value) }, opts.map(([val, lab]) => el('option', { value: val, text: lab })));
+    input.value = v ?? opts[0][0];
+  } else {
+    input = el('input', { id, type: type === 'number' ? 'number' : type === 'datetime-local' ? 'datetime-local' : type === 'url' ? 'url' : type === 'email' ? 'email' : type === 'tel' ? 'tel' : 'text', dir: ['url', 'email', 'tel'].includes(type) ? 'ltr' : null, inputmode: type === 'number' ? 'numeric' : null,
+      oninput: e => set(type === 'number' ? (e.target.value === '' ? 0 : +e.target.value) : e.target.value) });
+    input.value = v ?? '';
+    if (type === 'url') { const er = () => { const bad = input.value && !/^https:\/\//i.test(input.value.trim()); input.setAttribute('aria-invalid', bad); input.nextElementSibling && (input.parentElement.querySelector('.err').hidden = !bad); }; input.addEventListener('blur', er); }
+  }
+  const wide = type === 'textarea' || type === 'lines';
+  return el('div', { class: 'f' + (wide ? ' full' : '') }, el('label', { for: id, text: label }), input, hint ? el('small', { text: hint }) : null, type === 'url' ? el('small', { class: 'err', text: 'الرابط لازم يبدأ بـ https://', hidden: true }) : null);
+};
+const AR = (s) => String(s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const listBlock = (b) => {
+  const wrap = el('div', { class: 'card' });
+  if (b.t) wrap.append(el('h3', { text: b.t }));
+  const holder = el('div'); wrap.append(holder);
+  const draw = (openIdx) => {
+    holder.textContent = '';
+    const list = getP(C, b.list) || [];
+    list.forEach((item, i) => {
+      const tt = el('span', { class: 'tt' }), upd = () => { const t = (b.title(item) || '').trim(); tt.textContent = t || `${b.one} بدون عنوان`; tt.classList.toggle('empty', !t); };
+      upd();
+      const btn = (lab, icon, fn, dis, cls = '') => el('button', { class: 'ib ' + cls, type: 'button', 'aria-label': lab, title: lab, disabled: dis, onclick: (e) => { e.preventDefault(); fn(); } }, el('span', { 'aria-hidden': 'true', text: icon }));
+      const d = el('details', { class: 'item', open: i === openIdx },
+        el('summary', {}, el('span', { class: 'no', text: AR(i + 1) }), tt,
+          btn('تحريك للأعلى', '↑', () => { list.splice(i - 1, 0, list.splice(i, 1)[0]); changed(); draw(i - 1); }, i === 0),
+          btn('تحريك للأسفل', '↓', () => { list.splice(i + 1, 0, list.splice(i, 1)[0]); changed(); draw(i + 1); }, i === list.length - 1),
+          btn('حذف', '✕', () => { const gone = list.splice(i, 1)[0]; changed(); draw(); toast(`حُذف: ${(b.title(gone) || b.one).slice(0, 40)}`, () => { list.splice(i, 0, gone); changed(); draw(i); }); }, false, 'del')),
+        el('div', { class: 'body' }, el('div', { class: 'fields' }, b.f.map(def => field(item, def, upd)))));
+      holder.append(d);
+    });
+    const full = b.max && list.length >= b.max;
+    holder.append(el('button', { class: 'add', type: 'button', disabled: full, onclick: () => { const blank = {}; b.f.forEach(([k, , type, , opts]) => blank[k] = type === 'checkbox' ? false : type === 'number' ? 0 : type === 'lines' ? [] : type === 'select' ? opts[0][0] : ''); if (!getP(C, b.list)) setP(C, b.list, []); getP(C, b.list).push(blank); changed(); draw(getP(C, b.list).length - 1); setTimeout(() => { const ds = $$('details.item', holder); const last = ds[ds.length - 1]; last && last.querySelector('input,textarea,select').focus(); }, 30); } },
+      full ? `الحد الأقصى ${AR(b.max)}` : `+ إضافة ${b.one}`));
+    renderSide();
+  };
+  draw();
+  return wrap;
+};
+const renderSection = () => {
+  const s = S.find(x => x.id === current), ed = $('#editor');
+  ed.textContent = '';
+  ed.append(el('div', { class: 'sec-h' }, el('h2', { text: s.t })), s.d ? el('p', { class: 'sec-d', text: s.d }) : null);
+  s.b.forEach(b => {
+    if (b.f && !b.list) ed.append(el('div', { class: 'card' }, el('div', { class: 'fields' }, b.f.map(def => field(C, def)))));
+    else if (b.list) ed.append(listBlock(b));
+    else if (b.lines) ed.append(el('div', { class: 'card' }, field(C, [b.lines, b.t, 'lines'])));
+  });
+};
+const count = (s) => { const b = s.b.find(x => x.list); const l = b ? getP(C, b.list) : null; return Array.isArray(l) ? l.length : (s.b[0].lines ? (getP(C, s.b[0].lines) || []).length : null); };
+const renderSide = () => {
+  const side = $('#side'); side.textContent = '';
+  S.forEach(s => { const n = count(s); side.append(el('button', { type: 'button', 'aria-current': s.id === current ? 'true' : 'false', onclick: () => { current = s.id; renderSection(); renderSide(); scrollTo({ top: 0, behavior: 'smooth' }); } }, s.t, n != null ? el('span', { text: AR(n) }) : null)); });
+  const a = side.querySelector('[aria-current="true"]'); if (a && side.scrollWidth > side.clientWidth) side.scrollLeft = a.offsetLeft - side.clientWidth / 2 + a.offsetWidth / 2;
+};
+
+/* الحالة والحفظ */
+let tSave = 0, tPv = 0;
+const setState = (txt, d) => { $('#stateT').textContent = txt; $('#state').classList.toggle('dirty', d); };
+const changed = () => {
+  dirty = true; setState('تعديلات غير منشورة', true);
+  clearTimeout(tSave); tSave = setTimeout(() => store.set(JSON.stringify({ at: Date.now(), content: C })), 400);
+  clearTimeout(tPv); tPv = setTimeout(pushPreview, 250);
+};
+const json = () => JSON.stringify(C, null, 2) + '\n';
+let toastFn = null, tToast = 0;
+const toast = (txt, undo) => { $('#toastT').textContent = txt; toastFn = undo || null; $('#toastBtn').hidden = !undo; $('#toast').classList.add('show'); clearTimeout(tToast); tToast = setTimeout(() => $('#toast').classList.remove('show'), undo ? 6000 : 3200); };
+$('#toastBtn').addEventListener('click', () => { toastFn && toastFn(); toastFn = null; $('#toast').classList.remove('show'); });
+
+let dl = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(x => { dl = x; }).catch(() => {});
+$('#saveBtn').addEventListener('click', async () => {
+  const data = json();
+  try {
+    if (dl) { await dl.save({ filename: 'content.json', data }); }
+    else { const a = el('a', { href: URL.createObjectURL(new Blob([data], { type: 'application/json' })), download: 'content.json' }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    setState('الملف جاهز للرفع', false); toast('تم تجهيز content.json، ارفعه على الاستضافة مكان القديم.');
+  } catch (e) { toast('ما تم الحفظ. جرّب «نسخ المحتوى» من «المزيد».'); }
+});
+$('#moreBtn').addEventListener('click', () => { const m = $('#more'), o = !m.classList.contains('show'); m.classList.toggle('show', o); $('#moreBtn').setAttribute('aria-expanded', o); });
+$('#copyBtn').addEventListener('click', async () => { try { await navigator.clipboard.writeText(json()); toast('نُسخ المحتوى. الصقه في ملف content.json.'); } catch (e) { toast('النسخ غير متاح في هذا المتصفح.'); } });
+$('#importIn').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try { const j = JSON.parse(await file.text()); if (!j || typeof j !== 'object' || Array.isArray(j)) throw 0; const prev = clone(C); C = merge(DEF, j); changed(); renderSection(); renderSide(); toast('تم استيراد الملف.', () => { C = prev; changed(); renderSection(); renderSide(); }); }
+  catch (err) { toast('الملف غير صالح. تأكد إنه ملف content.json.'); }
+  e.target.value = '';
+});
+$('#resetBtn').addEventListener('click', () => { const prev = clone(C); C = clone(published); store.del(); dirty = false; setState('مطابق للنسخة المنشورة', false); renderSection(); renderSide(); pushPreview(); toast('رجعنا لآخر نسخة منشورة.', () => { C = prev; changed(); renderSection(); renderSide(); }); });
+$('#helpX').addEventListener('click', () => { $('#help').hidden = true; store.set2 = null; try { localStorage.setItem('rawaseet-admin-help', '0'); } catch (e) {} });
+try { if (localStorage.getItem('rawaseet-admin-help') === '0') $('#help').hidden = true; } catch (e) {}
+addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* النشر على GitHub */
+const GH_KEY = 'rawaseet-admin-gh', GH_DEFAULT = { owner: 'hem0k', repo: 'rawaseet-website', branch: 'main', path: 'content.json' };
+const gh = { get() { try { return { ...GH_DEFAULT, ...(JSON.parse(localStorage.getItem(GH_KEY)) || {}) }; } catch (e) { return { ...GH_DEFAULT }; } }, set(v) { try { localStorage.setItem(GH_KEY, JSON.stringify(v)); } catch (e) {} }, del() { try { localStorage.removeItem(GH_KEY); } catch (e) {} } };
+const ghPanel = $('#ghPanel');
+const fillGh = () => { const g = gh.get(); $('#gOwner').value = g.owner.startsWith('__') ? '' : g.owner; $('#gRepo').value = g.repo.startsWith('__') ? '' : g.repo; $('#gBranch').value = g.branch || 'main'; $('#gToken').value = g.token || ''; };
+const openGh = () => { fillGh(); ghPanel.hidden = false; ghPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#gOwner').value ? $('#gToken').focus() : $('#gOwner').focus(); };
+$('#ghBtn').addEventListener('click', openGh);
+$('#gSave').addEventListener('click', () => { const v = { owner: $('#gOwner').value.trim(), repo: $('#gRepo').value.trim(), branch: $('#gBranch').value.trim() || 'main', path: 'content.json', token: $('#gToken').value.trim() }; if (!v.owner || !v.repo || !v.token) { $('#gErr').textContent = 'عبّئ اسم الحساب والمستودع والمفتاح.'; $('#gErr').hidden = false; return; } $('#gErr').hidden = true; gh.set(v); ghPanel.hidden = true; toast('تم حفظ الربط. تقدر تنشر الحين.'); });
+$('#gForget').addEventListener('click', () => { gh.del(); fillGh(); toast('تم إلغاء الربط من هذا الجهاز.'); });
+const b64 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+$('#pubBtn').addEventListener('click', async () => {
+  const g = gh.get();
+  if (!g.token || g.owner.startsWith('__') || g.repo.startsWith('__')) { openGh(); toast('اربط اللوحة مع GitHub أول مرة.'); return; }
+  const btn = $('#pubBtn'); btn.disabled = true; setState('جارٍ النشر…', true);
+  const api = `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${g.path}`;
+  const H = { Authorization: 'Bearer ' + g.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  try {
+    const cur = await fetch(`${api}?ref=${encodeURIComponent(g.branch)}`, { headers: H, cache: 'no-store' });
+    if (cur.status === 401 || cur.status === 403) throw new Error('auth');
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const put = await fetch(api, { method: 'PUT', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'تحديث محتوى الموقع من لوحة التحكم', content: b64(json()), branch: g.branch, ...(sha ? { sha } : {}) }) });
+    if (put.status === 401 || put.status === 403) throw new Error('auth');
+    if (put.status === 409) throw new Error('conflict');
+    if (!put.ok) throw new Error('http' + put.status);
+    published = clone(C); dirty = false; store.del(); setState('تم النشر', false);
+    toast('تم النشر! موقعك يتحدث خلال دقيقة تقريبًا.');
+  } catch (e) {
+    setState('لم يتم النشر', true);
+    const m = e.message === 'auth' ? 'المفتاح غير صالح أو ما عنده صلاحية على المستودع. حدّثه من إعدادات النشر.' : e.message === 'conflict' ? 'تغيّر الملف من مكان ثاني. حدّث الصفحة وأعد المحاولة.' : e.message.startsWith('http') ? 'GitHub رفض الطلب. تأكد من اسم الحساب والمستودع والفرع.' : 'ما قدرنا نوصل GitHub. النشر يشتغل من لوحة التحكم على دومينك، مو من داخل Claude.';
+    toast(m);
+  } finally { btn.disabled = false; }
+});
+
+/* المعاينة */
+const app = $('#app'), frame = $('#pvFrame');
+let pvReady = false;
+const pushPreview = () => { if (!pvReady) return; try { frame.contentWindow.postMessage({ type: 'rawaseet:content', content: C }, location.origin); } catch (e) {} };
+addEventListener('message', (e) => { if (e.origin === location.origin && e.data && e.data.type === 'rawaseet:ready') { pvReady = true; pushPreview(); } });
+const setPv = (o) => {
+  app.classList.toggle('pv', o); $('#pvBtn').setAttribute('aria-pressed', o);
+  if (o && !frame.getAttribute('src')) { frame.src = 'index.html'; setTimeout(() => { if (!pvReady) { $('#pvMsg').style.display = 'block'; } }, 8000); }
+};
+$('#pvBtn').addEventListener('click', () => setPv(!app.classList.contains('pv')));
+$('#pvClose').addEventListener('click', () => setPv(false));
+$('#pvTop').addEventListener('click', () => { try { frame.contentWindow.scrollTo(0, 0); } catch (e) {} });
+
+/* ارتفاع الشريط العلوي للجوال */
+const fitTop = () => document.documentElement.style.setProperty('--topH', $('#top').offsetHeight + 'px');
+addEventListener('resize', fitTop); fitTop();
+
+/* التحميل: النسخة المنشورة ثم المسودة */
+const start = (pub) => {
+  published = merge(DEF, pub || {}); C = clone(published);
+  const raw = store.get();
+  if (raw) { try { const d = JSON.parse(raw); if (d && d.content && JSON.stringify(merge(DEF, d.content)) !== JSON.stringify(published)) {
+    $('#draftBar').classList.add('show');
+    $('#draftYes').onclick = () => { C = merge(DEF, d.content); changed(); renderSection(); renderSide(); $('#draftBar').classList.remove('show'); };
+    $('#draftNo').onclick = () => { store.del(); $('#draftBar').classList.remove('show'); };
+  } } catch (e) {} }
+  setState('مطابق للنسخة المنشورة', false); renderSide(); renderSection(); pushPreview(); fitTop();
+};
+fetch('content.json?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(start).catch(() => start(null));
+if (innerWidth >= 1280) setPv(true);
+}
+</script>
+</body>
+</html>
