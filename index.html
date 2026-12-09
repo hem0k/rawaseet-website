@@ -361,7 +361,7 @@ background:linear-gradient(var(--c),var(--c)) top right/26px 4px,linear-gradient
 .ch-f button{width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);cursor:pointer;display:grid;place-items:center;flex:none}
 .ch-note{font-size:11px;color:var(--gray);text-align:center;padding:0 12px 8px}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}.mq-t{animation-duration:70s!important;animation-iteration-count:infinite!important}.rot span:first-child{opacity:1}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -655,7 +655,8 @@ const fmt = (n) => AR(Math.round(n).toLocaleString('en-US').replace(/,/g, '٬'))
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const lerp = (a, b, t) => a + (b - a) * t;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* الحركة جزء من تجربة الموقع، فلا نوقفها حتى مع خيار تقليل الحركة؛ نكتفي بإلغاء التمرير الناعم */
+const reduce = false;
 
 /* القائمة */
 const mm = $('#mm'), menuBtn = $('#menuBtn');
