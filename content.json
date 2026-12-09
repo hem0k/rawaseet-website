@@ -45,8 +45,8 @@
       "label": "متوسط نمو التفاعل"
     },
     {
-      "prefix": "",
-      "value": 85,
+      "prefix": "+",
+      "value": 20,
       "suffix": "",
       "label": "عميلًا سعيدًا"
     }
@@ -280,5 +280,243 @@
       "title": "فعاليتك القادمة: خطة تسويق ١٤ يومًا قبل الموعد",
       "url": ""
     }
-  ]
+  ],
+  "en": {
+    "hero": {
+      "pill": "We create buzz and reputation for you",
+      "words": [
+        "clients",
+        "orders",
+        "ambassadors"
+      ],
+      "lead": "We run your content, ads, events and digital community with one clear plan, so your audience knows you better and actually buys from you."
+    },
+    "stats": [
+      {
+        "prefix": "+",
+        "value": 120,
+        "suffix": "",
+        "label": "accounts managed"
+      },
+      {
+        "prefix": "+",
+        "value": 25,
+        "suffix": "M",
+        "label": "reach for our clients"
+      },
+      {
+        "prefix": "+",
+        "value": 180,
+        "suffix": "%",
+        "label": "average engagement growth"
+      },
+      {
+        "prefix": "+",
+        "value": 20,
+        "suffix": "",
+        "label": "happy clients"
+      }
+    ],
+    "finStats": [
+      {
+        "value": "+120",
+        "label": "accounts managed"
+      },
+      {
+        "value": "+25M",
+        "label": "reach"
+      },
+      {
+        "value": "+40",
+        "label": "events"
+      }
+    ],
+    "clients": [
+      "Riyadh Association for Development, Studies & Consulting Services",
+      "Ofoq Rowad Al-Elm Academy",
+      "Al-Sahm Al-Akhdar Academy",
+      "Jet Wings"
+    ],
+    "services": [
+      {
+        "title": "Account management & content plan",
+        "desc": "We plan each month ahead: themes, timing and occasions, then produce and publish on your behalf.",
+        "result": "Result: a consistent presence that never stops."
+      },
+      {
+        "title": "Posts, reels & stories design",
+        "desc": "Designs and short videos built for the first 3 seconds, where viewers decide to keep watching.",
+        "result": "Result: longer views and more shares."
+      },
+      {
+        "title": "Content & caption writing",
+        "desc": "Copy in your brand's voice that sells without sounding like an ad, and drives a clear next step.",
+        "result": "Result: a consistent voice that sets you apart."
+      },
+      {
+        "title": "Paid advertising",
+        "desc": "Campaigns on Meta, TikTok and Snapchat with precise targeting and continuous testing.",
+        "result": "Result: lower cost per customer."
+      },
+      {
+        "title": "Influencer marketing",
+        "desc": "We pick the influencer who fits your audience, not the one with most followers, and run the whole campaign.",
+        "result": "Result: trust that turns into sales."
+      },
+      {
+        "title": "Messages & comments management",
+        "desc": "Fast, polite replies to every enquiry, and a community that speaks well of you.",
+        "result": "Result: no lost enquiries."
+      },
+      {
+        "title": "Performance analysis & reporting",
+        "desc": "A plain-language monthly report: what worked and what we will change next month.",
+        "result": "Result: decisions based on numbers."
+      },
+      {
+        "title": "Visual identity design",
+        "desc": "Logo, colors, fonts and templates that make every post recognizably yours.",
+        "result": "Result: a brand people remember."
+      },
+      {
+        "title": "Website & app development",
+        "desc": "Fast websites, stores and apps built to turn campaign visitors into orders.",
+        "result": "Result: a home for every ad click."
+      },
+      {
+        "title": "Website management",
+        "desc": "Content and product updates, technical care and continuous speed improvements.",
+        "result": "Result: a website that never loses you a customer."
+      }
+    ],
+    "events": {
+      "upcoming": {
+        "name": "Volunteering Forum · Riyadh",
+        "registered": "320"
+      },
+      "stats": [
+        {
+          "value": "+40",
+          "label": "events delivered"
+        },
+        {
+          "value": "+15K",
+          "label": "visitors welcomed"
+        },
+        {
+          "value": "2.4M",
+          "label": "coverage views"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "brand": "Riyadh Association for Development, Studies & Consulting Services",
+        "post": "Riyadh Association",
+        "metric": "",
+        "desc": ""
+      },
+      {
+        "brand": "Ofoq Rowad Al-Elm Academy",
+        "post": "Ofoq Rowad Al-Elm",
+        "metric": "",
+        "desc": ""
+      },
+      {
+        "brand": "Al-Sahm Al-Akhdar Academy",
+        "post": "Al-Sahm Al-Akhdar",
+        "metric": "",
+        "desc": ""
+      },
+      {
+        "brand": "Jet Wings",
+        "post": "Jet Wings",
+        "metric": "",
+        "desc": ""
+      }
+    ],
+    "testimonials": [],
+    "plans": [
+      {
+        "name": "Launch package",
+        "desc": "For brands starting or rebuilding their presence.",
+        "features": [
+          "Management of 2 platforms",
+          "Monthly content plan",
+          "12 designs and 4 reels per month",
+          "Monthly performance report"
+        ],
+        "badge": ""
+      },
+      {
+        "name": "Growth package",
+        "desc": "For brands that want real sales and expansion.",
+        "features": [
+          "Management of up to 4 platforms",
+          "20 designs, 8 reels and daily stories",
+          "Paid ads management",
+          "Messages and comments management",
+          "Monthly report and review meeting"
+        ],
+        "badge": "Most popular"
+      },
+      {
+        "name": "Full partnership",
+        "desc": "A complete marketing team for less than hiring one.",
+        "features": [
+          "All platforms and all services",
+          "Influencer campaigns and events",
+          "Visual identity and website management",
+          "Dedicated account manager and dashboard"
+        ],
+        "badge": ""
+      }
+    ],
+    "faq": [
+      {
+        "q": "When do results start to show?",
+        "a": "Engagement usually improves within the first month, and steady growth in followers and sales shows within 3 months, faster with paid ads."
+      },
+      {
+        "q": "Which platforms do you manage?",
+        "a": "Instagram, TikTok, Snapchat, X and Facebook. We recommend the platforms where your audience actually is, rather than being everywhere without a goal."
+      },
+      {
+        "q": "How do I approve content before it's published?",
+        "a": "We send you the month's calendar in advance with designs and copy. You approve or request changes, and nothing is published without your approval."
+      },
+      {
+        "q": "Is the ad budget included in the package?",
+        "a": "Management fees are separate from the ad budget, which is paid directly to the platform from your account, so you see every riyal. We suggest a starting budget based on your goal."
+      },
+      {
+        "q": "Do you organize events outside Riyadh?",
+        "a": "Yes, we organize events across Saudi Arabia, with cost and setup based on location and audience size."
+      },
+      {
+        "q": "Is there a long-term contract?",
+        "a": "Subscriptions are monthly, with a 3-month minimum at the start so results can be measured fairly. After that you can pause or change packages with 14 days' notice."
+      }
+    ],
+    "blog": [
+      {
+        "tag": "Reels & TikTok · 4 min",
+        "title": "How to write the first 3 seconds that keep viewers watching",
+        "url": ""
+      },
+      {
+        "tag": "Ads · 6 min",
+        "title": "Meta or Snapchat? Choosing your first ad platform in Saudi Arabia",
+        "url": ""
+      },
+      {
+        "tag": "Events · 5 min",
+        "title": "Your next event: a 14-day marketing plan before the date",
+        "url": ""
+      }
+    ],
+    "contact": {
+      "city": "Riyadh, Saudi Arabia"
+    }
+  }
 }
